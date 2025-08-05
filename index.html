@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Software Types and Uses - Interactive Slideshow</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+            color: white;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .slideshow-container {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide {
+            display: none;
+            padding: 40px;
+            text-align: center;
+            max-width: 90%;
+            width: 1000px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.5s ease-in-out;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(45deg, #ffffff, #cccccc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h2 {
+            font-size: 2.5em;
+            margin-bottom: 25px;
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #f0f0f0;
+        }
+
+        h4 {
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            color: #f0f0f0;
+        }
+
+        .content {
+            font-size: 1.3em;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .software-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .software-category {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .software-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .category-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .examples-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .example-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #888888;
+            transition: all 0.3s ease;
+        }
+
+        .example-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.05);
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            font-size: 18px;
+            z-index: 1000;
+        }
+
+        .interactive-element {
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid #888888;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .interactive-element:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #cccccc;
+            transform: scale(1.02);
+        }
+
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid transparent;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .quiz-option:hover {
+            border-color: #888888;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .quiz-option.correct {
+            border-color: #ffffff;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .quiz-option.incorrect {
+            border-color: #666666;
+            background: rgba(150, 150, 150, 0.1);
+        }
+
+        .highlight {
+            background: linear-gradient(45deg, #ffffff, #cccccc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+        }
+
+        .deployment-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .deployment-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .deployment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            border-color: #888888;
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #cccccc, #ffffff);
+            transition: width 0.3s ease;
+            z-index: 1000;
+        }
+
+        .teacher-notes {
+            position: fixed;
+            bottom: 80px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            font-size: 14px;
+            max-width: 300px;
+            display: none;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+        }
+
+        .teacher-btn {
+            position: fixed;
+            bottom: 80px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+
+        .teacher-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Interactive elements */
+        .quiz-container {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .answer-reveal {
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px dashed #888888;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0.7;
+        }
+
+        .answer-reveal:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: #cccccc;
+            opacity: 1;
+        }
+
+        .answer-revealed {
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid #ffffff;
+            opacity: 1;
+        }
+
+        .question-mark {
+            font-size: 1.5em;
+            color: #cccccc;
+        }
+
+        .thinking-prompt {
+            background: rgba(255, 255, 255, 0.08);
+            border-left: 4px solid #cccccc;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-style: italic;
+        }
+
+        .multiple-choice {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .choice-option {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .choice-option:hover {
+            border-color: #888888;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .choice-correct {
+            border-color: #ffffff !important;
+            background: rgba(255, 255, 255, 0.2) !important;
+        }
+
+        .choice-incorrect {
+            border-color: #666666 !important;
+            background: rgba(100, 100, 100, 0.1) !important;
+        }
+
+        .discussion-point {
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid #888888;
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 20px;
+                max-width: 95%;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            h2 {
+                font-size: 1.8em;
+            }
+            
+            .content {
+                font-size: 1.1em;
+            }
+            
+            .software-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .deployment-comparison {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <div class="slide-counter">
+        <span id="currentSlide">1</span> / <span id="totalSlides">15</span>
+    </div>
+
+    <button class="teacher-btn" onclick="toggleTeacherNotes()">Teacher Notes</button>
+    <div class="teacher-notes" id="teacherNotes">
+        <strong>Slide 1:</strong> Start with the hook activity - have students identify software on their devices. Use this as an icebreaker and to gauge prior knowledge.
+    </div>
+
+    <div class="slideshow-container">
+        <!-- Slide 1: Title Slide -->
+        <div class="slide active">
+            <h1>Understanding Software Types and Their Uses</h1>
+            <div class="content">
+                <p>🎯 <strong>Essential Question:</strong> How do different types of software work together to create our digital experiences?</p>
+                <br>
+                <div class="interactive-element" onclick="nextSlide()">
+                    <h3>🚀 Let's Begin Our Software Journey!</h3>
+                    <p>Click to start exploring the world of software</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Hook Activity -->
+        <div class="slide">
+            <h2>📱 Software Scavenger Hunt</h2>
+            <div class="content">
+                <h3>Let's identify software on your devices!</h3>
+                <p>Take 2 minutes to:</p>
+                <div class="examples-list">
+                    <div class="example-item">📱 Find 3 apps on your phone</div>
+                    <div class="example-item">💻 Identify 3 programs on your computer</div>
+                    <div class="example-item">🌐 Name 3 websites you use regularly</div>
+                </div>
+                <div class="quiz-container">
+                    <div class="thinking-prompt">
+                        <strong>🤔 Discussion Question:</strong> What do all these have in common?
+                    </div>
+                    <div class="answer-reveal" onclick="revealAnswer(this)">
+                        <span class="question-mark">❓</span> Click to reveal the answer
+                        <div class="hidden-content" style="display: none; margin-top: 10px;">
+                            <strong>Answer:</strong> They're all SOFTWARE! Whether it's an app on your phone, a program on your computer, or a website you visit, they're all different types of software that help you accomplish tasks and interact with technology.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: What is Software? -->
+        <div class="slide">
+            <h2>🤔 What Exactly is Software?</h2>
+            <div class="content">
+                <p><span class="highlight">Software</span> is a collection of instructions, programs, or data that tells a computer how to work.</p>
+                <br>
+                <div class="quiz-container">
+                    <div class="thinking-prompt">
+                        <strong>🤔 Think About It:</strong> Can you touch software? Why or why not?
+                    </div>
+                    <div class="answer-reveal" onclick="revealAnswer(this)">
+                        <span class="question-mark">❓</span> Click to reveal answer
+                        <div class="hidden-content" style="display: none; margin-top: 10px;">
+                            <strong>Answer:</strong> No, you cannot touch software because it's intangible - it exists as code and instructions, not physical objects. You can only touch the hardware that runs the software.
+                        </div>
+                    </div>
+                </div>
+                <div class="deployment-comparison">
+                    <div class="deployment-card">
+                        <h3>🔧 Hardware</h3>
+                        <p>Physical components you can touch</p>
+                        <p><em>Examples: CPU, monitor, keyboard</em></p>
+                    </div>
+                    <div class="deployment-card">
+                        <h3>💾 Software</h3>
+                        <p>Instructions and programs</p>
+                        <p><em>Examples: Apps, games, operating systems</em></p>
+                    </div>
+                </div>
+                <p><strong>Key Point:</strong> Software makes hardware useful!</p>
+            </div>
+        </div>
+
+        <!-- Slide 4: Three Main Categories -->
+        <div class="slide">
+            <h2>📂 Three Main Software Categories</h2>
+            <div class="software-grid">
+                <div class="software-category">
+                    <span class="category-icon">⚙️</span>
+                    <h3>System Software</h3>
+                    <p>Controls hardware and provides platform for other software</p>
+                </div>
+                <div class="software-category">
+                    <span class="category-icon">📱</span>
+                    <h3>Application Software</h3>
+                    <p>Performs specific tasks for end users</p>
+                </div>
+                <div class="software-category">
+                    <span class="category-icon">👨‍💻</span>
+                    <h3>Programming Software</h3>
+                    <p>Tools used to create other software</p>
+                </div>
+            </div>
+            <div class="quiz-container">
+                <div class="thinking-prompt">
+                    <strong>🎯 Quick Check:</strong> Which category would a video game belong to?
+                </div>
+                <div class="multiple-choice">
+                    <div class="choice-option" onclick="checkChoice(this, false, 'gameQuiz')">⚙️ System Software</div>
+                    <div class="choice-option" onclick="checkChoice(this, true, 'gameQuiz')">📱 Application Software</div>
+                    <div class="choice-option" onclick="checkChoice(this, false, 'gameQuiz')">👨‍💻 Programming Software</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: System Software Deep Dive -->
+        <div class="slide">
+            <h2>⚙️ System Software: The Foundation</h2>
+            <div class="content">
+                <h3>Think of it as the "Traffic Conductor" of your computer!</h3>
+                <div class="quiz-container">
+                    <div class="thinking-prompt">
+                        <strong>🚦 Analogy Check:</strong> Why is system software like a traffic conductor?
+                    </div>
+                    <div class="answer-reveal" onclick="revealAnswer(this)">
+                        <span class="question-mark">❓</span> Click to see the analogy
+                        <div class="hidden-content" style="display: none; margin-top: 10px;">
+                            <strong>Answer:</strong> Like a traffic conductor manages the flow of cars and prevents crashes, system software manages computer resources, coordinates between hardware and applications, and ensures everything runs smoothly without conflicts.
+                        </div>
+                    </div>
+                </div>
+                <div class="examples-list">
+                    <div class="example-item">
+                        <strong>🖥️ Operating Systems</strong><br>
+                        Windows, macOS, Linux, Android, iOS
+                    </div>
+                    <div class="example-item">
+                        <strong>🔌 Device Drivers</strong><br>
+                        Graphics drivers, printer drivers, audio drivers
+                    </div>
+                    <div class="example-item">
+                        <strong>🛠️ System Utilities</strong><br>
+                        Antivirus, disk cleanup, file compression
+                    </div>
+                    <div class="example-item">
+                        <strong>🔧 Firmware</strong><br>
+                        BIOS, router firmware, smartphone bootloaders
+                    </div>
+                </div>
+                <div class="discussion-point">
+                    <strong>💭 Discussion:</strong> What would happen if you tried to use a computer without an operating system?
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Application Software Overview -->
+        <div class="slide">
+            <h2>📱 Application Software: What You Actually Use</h2>
+            <div class="content">
+                <p>Software designed for <span class="highlight">end users</span> to accomplish specific tasks</p>
+                <div class="software-grid">
+                    <div class="software-category">
+                        <span class="category-icon">📝</span>
+                        <h4>Productivity</h4>
+                        <p>Microsoft Office, Google Docs</p>
+                    </div>
+                    <div class="software-category">
+                        <span class="category-icon">🎨</span>
+                        <h4>Creative</h4>
+                        <p>Photoshop, Canva, Blender</p>
+                    </div>
+                    <div class="software-category">
+                        <span class="category-icon">💬</span>
+                        <h4>Communication</h4>
+                        <p>Zoom, Discord, WhatsApp</p>
+                    </div>
+                    <div class="software-category">
+                        <span class="category-icon">🎮</span>
+                        <h4>Entertainment</h4>
+                        <p>Netflix, Spotify, Steam</p>
+                    </div>
+                </div>
+                <div class="quiz-container">
+                    <div class="thinking-prompt">
+                        <strong>🎯 Classification Challenge:</strong> Where would you put Instagram?
+                    </div>
+                    <div class="answer-reveal" onclick="revealAnswer(this)">
+                        <span class="question-mark">❓</span> Click to reveal the answer
+                        <div class="hidden-content" style="display: none; margin-top: 10px;">
+                            <strong>Answer:</strong> Instagram could fit in multiple categories! It's primarily <strong>Communication</strong> (social networking), but also has <strong>Creative</strong> features (photo editing) and <strong>Entertainment</strong> aspects (browsing content). This shows how modern apps often blur category lines!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Programming Software -->
+        <div class="slide">
+            <h2>👨‍💻 Programming Software: Building the Future</h2>
+            <div class="content">
+                <h3>Tools for creating other software</h3>
+                <div class="quiz-container">
+                    <div class="thinking-prompt">
+                        <strong>🤔 Myth Buster:</strong> True or False: Only professional programmers use programming software?
+                    </div>
+                    <div class="multiple-choice">
+                        <div class="choice-option" onclick="checkChoice(this, false, 'mythQuiz')">True - Only professionals need these tools</div>
+                        <div class="choice-option" onclick="checkChoice(this, true, 'mythQuiz')">False - Many people use programming tools for various tasks</div>
+                    </div>
+                </div>
+                <div class="examples-list">
+                    <div class="example-item">
+                        <strong>💻 Code Editors/IDEs</strong><br>
+                        Visual Studio Code, IntelliJ IDEA, Xcode
+                    </div>
+                    <div class="example-item">
+                        <strong>🔄 Version Control</strong><br>
+                        Git, GitHub, GitLab
+                    </div>
+                    <div class="example-item">
+                        <strong>🗄️ Databases</strong><br>
+                        MySQL, MongoDB, PostgreSQL
+                    </div>
+                    <div class="example-item">
+                        <strong>🔧 Compilers</strong><br>
+                        GCC, Java compiler, Python interpreter
+                    </div>
+                </div>
+                <div class="answer-reveal" onclick="revealAnswer(this)">
+                    <span class="question-mark">❓</span> Click to see who else uses programming tools
+                    <div class="hidden-content" style="display: none; margin-top: 10px;">
+                        <strong>Examples:</strong> Students creating websites, teachers using HTML for online content, small business owners customizing their websites, data analysts writing scripts, and hobbyists automating tasks!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Interactive Quiz -->
+        <div class="slide">
+            <h2>🎯 Quick Check: Can You Classify?</h2>
+            <div class="content">
+                <h3>Click on the correct category for each software:</h3>
+                <div id="quiz1">
+                    <p><strong>Microsoft Excel</strong></p>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">⚙️ System Software</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, true)">📱 Application Software</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">👨‍💻 Programming Software</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Deployment Models Introduction -->
+        <div class="slide">
+            <h2>🚀 How Do You Access Software?</h2>
+            <div class="content">
+                <h3>Software Deployment Models</h3>
+                <div class="quiz-container">
+                    <div class="thinking-prompt">
+                        <strong>🤔 Before We Start:</strong> Think of a software you use daily. How do you access it?
+                    </div>
+                    <div class="answer-reveal" onclick="revealAnswer(this)">
+                        <span class="question-mark">❓</span> Click to see common access methods
+                        <div class="hidden-content" style="display: none; margin-top: 10px;">
+                            <strong>Common Ways:</strong> Download and install (like games), open in browser (like Google Docs), use mobile app (like Instagram), or access through cloud (like Spotify on multiple devices).
+                        </div>
+                    </div>
+                </div>
+                <div class="deployment-comparison">
+                    <div class="deployment-card">
+                        <h4>💿 Installed Software</h4>
+                        <ul style="text-align: left; margin-top: 10px;">
+                            <li>Downloaded and installed on your device</li>
+                            <li>Runs using your device's resources</li>
+                            <li>Often works offline</li>
+                            <li>Examples: Microsoft Office, Photoshop</li>
+                        </ul>
+                    </div>
+                    <div class="deployment-card">
+                        <h4>🌐 Web-Based Software (SaaS)</h4>
+                        <ul style="text-align: left; margin-top: 10px;">
+                            <li>Accessed through web browsers</li>
+                            <li>Runs on remote servers</li>
+                            <li>Requires internet connection</li>
+                            <li>Examples: Google Docs, Netflix</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="discussion-point">
+                    <strong>💭 Think:</strong> What are the pros and cons of each deployment model?
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Mobile and Cloud -->
+        <div class="slide">
+            <h2>📱 Modern Deployment Models</h2>
+            <div class="software-grid">
+                <div class="software-category">
+                    <span class="category-icon">📱</span>
+                    <h3>Mobile Apps</h3>
+                    <p>Downloaded from app stores</p>
+                    <p>Touch-optimized interfaces</p>
+                    <p>Use device sensors (camera, GPS)</p>
+                </div>
+                <div class="software-category">
+                    <span class="category-icon">☁️</span>
+                    <h3>Cloud-Based</h3>
+                    <p>Combines local and remote features</p>
+                    <p>Data synchronized across devices</p>
+                    <p>Scalable resource usage</p>
+                </div>
+            </div>
+            <div class="quiz-container">
+                <div class="thinking-prompt">
+                    <strong>📱 Real-World Question:</strong> Why do mobile apps often work offline but web apps don't?
+                </div>
+                <div class="answer-reveal" onclick="revealAnswer(this)">
+                    <span class="question-mark">❓</span> Click to reveal the answer
+                    <div class="hidden-content" style="display: none; margin-top: 10px;">
+                        <strong>Answer:</strong> Mobile apps are partially installed on your device, so core features can work offline. Web apps run entirely on remote servers, so they need internet to function. However, some modern web apps can cache data for limited offline use!
+                    </div>
+                </div>
+            </div>
+            <div class="discussion-point">
+                <strong>💭 Personal Reflection:</strong> Count how many apps on your phone use cloud features vs. work completely offline.
+            </div>
+        </div>
+
+        <!-- Slide 11: Identification Tips -->
+        <div class="slide">
+            <h2>🔍 How to Identify Software Types</h2>
+            <div class="content">
+                <h3>Detective Work: Look for These Clues</h3>
+                <div class="examples-list">
+                    <div class="example-item">
+                        <strong>🎯 Primary Purpose</strong><br>
+                        What is the software designed to do?
+                    </div>
+                    <div class="example-item">
+                        <strong>👥 Target User</strong><br>
+                        Who is meant to use this software?
+                    </div>
+                    <div class="example-item">
+                        <strong>📍 Installation Location</strong><br>
+                        Where does the software run?
+                    </div>
+                    <div class="example-item">
+                        <strong>🔧 Resource Usage</strong><br>
+                        How much system resources does it use?
+                    </div>
+                </div>
+                <div class="quiz-container">
+                    <div class="thinking-prompt">
+                        <strong>🕵️ Detective Challenge:</strong> A software starts automatically when you boot your computer, has no visible interface, and manages your WiFi connection. What type is it?
+                    </div>
+                    <div class="multiple-choice">
+                        <div class="choice-option" onclick="checkChoice(this, true, 'detectiveQuiz')">⚙️ System Software (Device Driver)</div>
+                        <div class="choice-option" onclick="checkChoice(this, false, 'detectiveQuiz')">📱 Application Software</div>
+                        <div class="choice-option" onclick="checkChoice(this, false, 'detectiveQuiz')">👨‍💻 Programming Software</div>
+                    </div>
+                </div>
+                <div class="answer-reveal" onclick="revealAnswer(this)">
+                    <span class="question-mark">❓</span> Click to see the reasoning
+                    <div class="hidden-content" style="display: none; margin-top: 10px;">
+                        <strong>Clues that point to System Software:</strong> Automatic startup (system software runs automatically), no visible interface (works in background), manages hardware (WiFi connection), and is essential for basic computer function.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Real-World Scenario -->
+        <div class="slide">
+            <h2>🏢 Real-World Application</h2>
+            <div class="content">
+                <h3>Scenario: Setting up a Home Office</h3>
+                <p>Maria needs software for:</p>
+                <div class="examples-list">
+                    <div class="example-item">📝 Writing reports and presentations</div>
+                    <div class="example-item">📧 Managing email communication</div>
+                    <div class="example-item">📹 Video calls with clients</div>
+                    <div class="example-item">☁️ Storing and backing up files</div>
+                </div>
+                <div class="quiz-container">
+                    <div class="thinking-prompt">
+                        <strong>🤔 Your Recommendation:</strong> For video calls, should Maria use installed software or web-based software? Why?
+                    </div>
+                    <div class="answer-reveal" onclick="revealAnswer(this)">
+                        <span class="question-mark">❓</span> Click to see professional recommendation
+                        <div class="hidden-content" style="display: none; margin-top: 10px;">
+                            <strong>Recommendation:</strong> Web-based software (like Zoom in browser or Google Meet) because: 1) Clients don't need to install anything, 2) Always up-to-date, 3) Works on any device, 4) Easy to share meeting links. However, installed apps often have better performance and features for frequent use.
+                        </div>
+                    </div>
+                </div>
+                <div class="quiz-container">
+                    <div class="thinking-prompt">
+                        <strong>💭 Strategy Question:</strong> What's ONE factor Maria should consider when choosing between Microsoft Office vs. Google Workspace?
+                    </div>
+                    <div class="multiple-choice">
+                        <div class="choice-option" onclick="checkChoice(this, true, 'strategyQuiz')">Collaboration needs with clients</div>
+                        <div class="choice-option" onclick="checkChoice(this, true, 'strategyQuiz')">Offline work requirements</div>
+                        <div class="choice-option" onclick="checkChoice(this, true, 'strategyQuiz')">Budget constraints</div>
+                        <div class="choice-option" onclick="checkChoice(this, true, 'strategyQuiz')">All of the above are important factors</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 13: Making Software Decisions -->
+        <div class="slide">
+            <h2>🤔 How to Choose the Right Software</h2>
+            <div class="content">
+                <h3>Key Factors to Consider</h3>
+                <div class="software-grid">
+                    <div class="software-category">
+                        <span class="category-icon">💰</span>
+                        <h4>Cost</h4>
+                        <p>Free vs. Paid vs. Subscription</p>
+                    </div>
+                    <div class="software-category">
+                        <span class="category-icon">🎯</span>
+                        <h4>Features</h4>
+                        <p>Does it meet your specific needs?</p>
+                    </div>
+                    <div class="software-category">
+                        <span class="category-icon">🔧</span>
+                        <h4>Ease of Use</h4>
+                        <p>Learning curve and user interface</p>
+                    </div>
+                    <div class="software-category">
+                        <span class="category-icon">🔒</span>
+                        <h4>Security</h4>
+                        <p>Data protection and privacy</p>
+                    </div>
+                </div>
+                <div class="quiz-container">
+                    <div class="thinking-prompt">
+                        <strong>⚖️ Decision Scenario:</strong> A free app collects your personal data vs. a paid app that doesn't. Which is actually "cheaper"?
+                    </div>
+                    <div class="answer-reveal" onclick="revealAnswer(this)">
+                        <span class="question-mark">❓</span> Click to explore the true cost
+                        <div class="hidden-content" style="display: none; margin-top: 10px;">
+                            <strong>Think About:</strong> The "free" app costs your privacy and data, which has value. The paid app might be cheaper long-term if it protects your information, provides better support, and doesn't sell your data to advertisers. Consider the <em>total cost of ownership</em>, not just the price tag!
+                        </div>
+                    </div>
+                </div>
+                <div class="discussion-point">
+                    <strong>💭 Personal Reflection:</strong> Think of a software decision you made recently. What factors influenced your choice?
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 14: Looking Forward -->
+        <div class="slide">
+            <h2>🚀 The Future of Software</h2>
+            <div class="content">
+                <h3>Emerging Trends</h3>
+                <div class="examples-list">
+                    <div class="example-item">
+                        <strong>🤖 AI Integration</strong><br>
+                        Software with built-in artificial intelligence
+                    </div>
+                    <div class="example-item">
+                        <strong>🌐 Progressive Web Apps</strong><br>
+                        Web apps that feel like native apps
+                    </div>
+                    <div class="example-item">
+                        <strong>🔄 Continuous Updates</strong><br>
+                        Software that updates automatically and frequently
+                    </div>
+                    <div class="example-item">
+                        <strong>🎮 Cross-Platform</strong><br>
+                        One software, multiple devices
+                    </div>
+                </div>
+                <div class="quiz-container">
+                    <div class="thinking-prompt">
+                        <strong>🔮 Future Prediction:</strong> How might AI integration change how we categorize software?
+                    </div>
+                    <div class="answer-reveal" onclick="revealAnswer(this)">
+                        <span class="question-mark">❓</span> Click for future insights
+                        <div class="hidden-content" style="display: none; margin-top: 10px;">
+                            <strong>Possibilities:</strong> AI might blur categories further - a "productivity" app could automatically generate creative content, communicate with users, and even write its own code updates. We might need new categories like "AI-Enhanced" or "Autonomous Software"!
+                        </div>
+                    </div>
+                </div>
+                <div class="discussion-point">
+                    <strong>💭 Career Connection:</strong> How might these trends affect the jobs and careers you're interested in?
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 15: Summary and Next Steps -->
+        <div class="slide">
+            <h2>🎊 Congratulations!</h2>
+            <div class="content">
+                <h3>You now understand software types and their uses!</h3>
+                <div class="software-grid">
+                    <div class="software-category">
+                        <span class="category-icon">✅</span>
+                        <h4>What You've Learned</h4>
+                        <p>Three main software categories, deployment models, and identification techniques</p>
+                    </div>
+                    <div class="software-category">
+                        <span class="category-icon">🎯</span>
+                        <h4>Next Steps</h4>
+                        <p>Practice identifying software in your daily life and explore new tools!</p>
+                    </div>
+                </div>
+                <div class="quiz-container">
+                    <div class="thinking-prompt">
+                        <strong>🔍 Final Challenge - Exit Ticket:</strong> Pick any software you use and identify:
+                    </div>
+                    <div class="answer-reveal" onclick="revealAnswer(this)">
+                        <span class="question-mark">❓</span> Click to see what to include in your answer
+                        <div class="hidden-content" style="display: none; margin-top: 10px;">
+                            <strong>Include in your answer:</strong><br>
+                            1. Software name and what it does<br>
+                            2. Which category it belongs to (System, Application, Programming)<br>
+                            3. If it's Application software, which subcategory<br>
+                            4. How you access it (deployment model)<br>
+                            5. Why you chose to categorize it that way<br><br>
+                            <em>Example: "Spotify is application software (entertainment category) that I access as a mobile app and web-based service. It's application software because it performs a specific task for end users - streaming music."</em>
+                        </div>
+                    </div>
+                </div>
+                <div class="discussion-point">
+                    <strong>💭 Reflection:</strong> What surprised you most about software categories today?
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">⬅️ Previous</button>
+        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Next ➡️</button>
+    </div>
+
+    <script>
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        const teacherNotesData = [
+            "Start with the hook activity - have students identify software on their devices. Use this as an icebreaker and to gauge prior knowledge.",
+            "Give students 2-3 minutes for the scavenger hunt. Walk around and observe what they find. Use their examples in discussion.",
+            "Emphasize the difference between hardware and software. Ask students to think before revealing the answer about touching software.",
+            "This is the foundational slide. Use the video game question to check understanding before moving on.",
+            "Use the traffic conductor analogy. Have students think about the analogy before revealing the answer.",
+            "Connect to students' experiences. Use Instagram as an example of how modern apps blur category lines.",
+            "Address the misconception that programming software is only for professionals. Reveal examples of everyday users.",
+            "This is the original interactive quiz. Give students time to think before clicking. Discuss why Excel is application software.",
+            "Have students think about their own software access patterns before revealing common methods.",
+            "Connect to students' mobile device usage. Discuss the offline capabilities difference.",
+            "Use the detective challenge to practice identification skills. Reveal the reasoning after students guess.",
+            "Use this scenario for practical application. Discuss the trade-offs in Maria's decisions.",
+            "Emphasize the hidden costs of 'free' software. Connect to digital citizenship and privacy.",
+            "Discuss how these trends might affect their future careers and daily lives.",
+            "Use the exit ticket as a final assessment. Encourage students to apply all concepts learned."
+        ];
+
+        function updateDisplay() {
+            // Hide all slides
+            slides.forEach(slide => slide.classList.remove('active'));
+            
+            // Show current slide
+            slides[currentSlideIndex].classList.add('active');
+            
+            // Update slide counter
+            document.getElementById('currentSlide').textContent = currentSlideIndex + 1;
+            document.getElementById('totalSlides').textContent = totalSlides;
+            
+            // Update progress bar
+            const progress = ((currentSlideIndex + 1) / totalSlides) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = currentSlideIndex === 0;
+            document.getElementById('nextBtn').disabled = currentSlideIndex === totalSlides - 1;
+            
+            // Update teacher notes
+            document.getElementById('teacherNotes').innerHTML = `<strong>Slide ${currentSlideIndex + 1}:</strong> ${teacherNotesData[currentSlideIndex]}`;
+        }
+
+        function changeSlide(direction) {
+            const newIndex = currentSlideIndex + direction;
+            if (newIndex >= 0 && newIndex < totalSlides) {
+                currentSlideIndex = newIndex;
+                updateDisplay();
+            }
+        }
+
+        function nextSlide() {
+            changeSlide(1);
+        }
+
+        function revealAnswer(element) {
+            const hiddenDiv = element.querySelector('.hidden-content');
+            if (hiddenDiv) {
+                hiddenDiv.style.display = 'block';
+                element.classList.add('answer-revealed');
+                element.querySelector('.question-mark').textContent = '✅';
+            }
+        }
+
+        function checkChoice(element, isCorrect, quizId) {
+            // Get all choice options in the same quiz
+            const container = element.closest('.multiple-choice');
+            const options = container.querySelectorAll('.choice-option');
+            
+            // Remove previous styling
+            options.forEach(option => {
+                option.classList.remove('choice-correct', 'choice-incorrect');
+            });
+            
+            // Add styling based on correctness
+            if (isCorrect) {
+                element.classList.add('choice-correct');
+                
+                // For questions where all answers could be correct
+                if (element.textContent.includes('All of the above')) {
+                    options.forEach(option => {
+                        if (!option.textContent.includes('All of the above')) {
+                            option.classList.add('choice-correct');
+                        }
+                    });
+                }
+            } else {
+                element.classList.add('choice-incorrect');
+                
+                // Show correct answers based on quiz type
+                options.forEach(option => {
+                    if (option !== element) {
+                        if ((quizId === 'gameQuiz' && option.textContent.includes('Application Software')) ||
+                            (quizId === 'mythQuiz' && option.textContent.includes('False - Many people')) ||
+                            (quizId === 'detectiveQuiz' && option.textContent.includes('System Software (Device Driver)')) ||
+                            (quizId === 'strategyQuiz')) {
+                            option.classList.add('choice-correct');
+                        }
+                    }
+                });
+            }
+
+            // Provide feedback after a short delay
+            setTimeout(() => {
+                let feedback = '';
+                if (quizId === 'gameQuiz') {
+                    feedback = isCorrect ? 'Correct! Video games are application software because they perform specific entertainment tasks for end users.' : 'Not quite! Video games are application software designed for entertainment purposes.';
+                } else if (quizId === 'mythQuiz') {
+                    feedback = isCorrect ? 'Correct! Many non-programmers use programming tools for websites, automation, and customization.' : 'Actually, many people beyond professional programmers use these tools for various tasks.';
+                } else if (quizId === 'detectiveQuiz') {
+                    feedback = isCorrect ? 'Excellent detective work! The clues all point to system software managing hardware.' : 'Look at the clues: automatic startup, no interface, manages hardware - that\'s system software!';
+                } else if (quizId === 'strategyQuiz') {
+                    feedback = 'Good thinking! All of these factors are important when choosing productivity software.';
+                }
+                
+                if (feedback) {
+                    alert(feedback);
+                }
+            }, 500);
+        }
+
+        function checkAnswer(element, isCorrect) {
+            // Remove previous styling
+            const options = element.parentElement.querySelectorAll('.quiz-option');
+            options.forEach(option => {
+                option.classList.remove('correct', 'incorrect');
+            });
+            
+            // Add styling to all options
+            options.forEach(option => {
+                if (option === element) {
+                    option.classList.add(isCorrect ? 'correct' : 'incorrect');
+                } else {
+                    // Show correct answer
+                    if (option.textContent.includes('Application Software')) {
+                        option.classList.add('correct');
+                    } else {
+                        option.classList.add('incorrect');
+                    }
+                }
+            });
+            
+            // Show feedback
+            setTimeout(() => {
+                if (isCorrect) {
+                    alert('Correct! Excel is application software because it performs specific tasks for end users (spreadsheet management).');
+                } else {
+                    alert('Not quite! Excel is application software because it\'s designed for end users to accomplish specific tasks (creating spreadsheets).');
+                }
+            }, 500);
+        }
+
+        function toggleTeacherNotes() {
+            const notes = document.getElementById('teacherNotes');
+            notes.style.display = notes.style.display === 'block' ? 'none' : 'block';
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowLeft') {
+                changeSlide(-1);
+            } else if (event.key === 'ArrowRight') {
+                changeSlide(1);
+            } else if (event.key === 'Home') {
+                currentSlideIndex = 0;
+                updateDisplay();
+            } else if (event.key === 'End') {
+                currentSlideIndex = totalSlides - 1;
+                updateDisplay();
+            }
+        });
+
+        // Touch/swipe support for mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', function(event) {
+            touchStartX = event.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', function(event) {
+            touchEndX = event.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const swipeDistance = touchEndX - touchStartX;
+            
+            if (Math.abs(swipeDistance) > swipeThreshold) {
+                if (swipeDistance > 0) {
+                    changeSlide(-1); // Swipe right = previous slide
+                } else {
+                    changeSlide(1);  // Swipe left = next slide
+                }
+            }
+        }
+
+        // Initialize the slideshow
+        updateDisplay();
+    </script>
+</body>
+</html>
+                
